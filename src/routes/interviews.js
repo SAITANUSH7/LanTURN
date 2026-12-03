@@ -94,9 +94,9 @@ const systemEntry = (it) => ({
   from: 'SYSTEM',
   kind: it.status === 'CANCELLED' ? 'interview_cancelled' : 'interview',
   body: it.status === 'CANCELLED'
-    ? `Interview cancelled: ${when(it.starts_at)}`
-    : `Interview scheduled: ${MODE[it.mode]}, ${when(it.starts_at)}${it.location ? ` · ${it.location}` : ''}${it.note ? ` · ${it.note}` : ''}`,
-  at: it.starts_at,
+    ? `Interview cancelled: ${when(it.startsAt)}`
+    : `Interview scheduled: ${MODE[it.mode]}, ${when(it.startsAt)}${it.location ? ` · ${it.location}` : ''}${it.note ? ` · ${it.note}` : ''}`,
+  at: it.startsAt,
 });
 
 interviewsRouter.get('/applications/:id/messages', authenticate, requireRole('STUDENT', 'EMPLOYER'), wrap(async (req, res) => {

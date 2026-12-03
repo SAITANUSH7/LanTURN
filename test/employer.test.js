@@ -201,6 +201,9 @@ test('interviews: schedule moves SHORTLISTED to INTERVIEW, student is notified, 
   const ics = await api('GET', `/interviews/${ok.body.interview.id}/ics`, { token: st });
   assert.equal(ics.status, 200);
   assert.match(ics.text, /BEGIN:VEVENT[\s\S]*DTSTART:\d{8}T\d{6}Z[\s\S]*END:VCALENDAR/);
+  const thread = (await api('GET', `/applications/${id}/messages`, { token: emp.accessToken })).body.items.find((x) => x.from === 'SYSTEM');
+  assert.ok(thread && !Number.isNaN(new Date(thread.at).getTime()), 'the interview shows in the thread with a real date');
+  assert.doesNotMatch(thread.body, /Invalid Date/);
   const stranger = await register('STUDENT');
   assert.equal((await api('GET', `/interviews/${ok.body.interview.id}/ics`, { token: stranger.accessToken })).status, 404);
   const c = await api('POST', `/employer/applications/${id}/interviews/${ok.body.interview.id}/cancel`, { token: emp.accessToken });
